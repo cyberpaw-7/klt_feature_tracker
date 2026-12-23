@@ -75,6 +75,7 @@ void trackFeatures(const cv::Mat &img_l, const cv::Mat &img_r, std::vector<cv::P
         throw "Right image is invalid";
 
     unsigned int numPoints = status.size();
+    prev_status.resize(numPoints);
     features_l.resize(numPoints);
     std::fill(features_l.begin(), features_l.end(), cv::Point2f(-100, -100));
 
@@ -343,6 +344,8 @@ static void initMorePoints(const cv::Mat &img_l, const cv::Mat &img_r, std::vect
 
     if (prev_corners.size() < updateVect.size())
         prev_corners.resize(updateVect.size());
+    if (prev_status.size() < updateVect.size())
+        prev_status.resize(updateVect.size());
     int matches_idx = 0;
     for (int i = 0; i < updateVect.size(); i++) {
         if (updateVect[i] == 2) {
